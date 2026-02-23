@@ -5,14 +5,20 @@ import ru.objectsfill.types.box_type.*;
 import ru.objectsfill.types.primitive_type.*;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
  * Default registry of {@link BoxTypeFill} implementations for all built-in types:
- * primitives, wrappers, String, UUID, BigDecimal, and Date.
+ * primitives, wrappers, String, UUID, BigDecimal, Date, java.time types, and Optional.
  */
 public class DefaultBoxTypeContainer implements BoxTypeContainerService {
 
@@ -37,6 +43,12 @@ public class DefaultBoxTypeContainer implements BoxTypeContainerService {
         container.putIfAbsent(double.class, new PrimitiveDouble());
         container.putIfAbsent(boolean.class, new PrimitiveBoolean());
         container.putIfAbsent(char.class, new PrimitiveChar());
+        container.putIfAbsent(LocalDate.class, new LocalDateFill());
+        container.putIfAbsent(LocalDateTime.class, new LocalDateTimeFill());
+        container.putIfAbsent(LocalTime.class, new LocalTimeFill());
+        container.putIfAbsent(Instant.class, new InstantFill());
+        container.putIfAbsent(ZonedDateTime.class, new ZonedDateTimeFill());
+        container.putIfAbsent(Optional.class, new OptionalFill());
     }
 
     /**
